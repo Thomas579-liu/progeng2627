@@ -7,8 +7,9 @@
             ],
             "defines": [],
             "compilerPath": "/usr/bin/clang++",
-            "cppStandard": "c++26",
-            "cStandard": "c23"
+            "cppStandard": "c++17",
+            "cStandard": "c23",
+            "intelliSenseMode": "macos-clang-arm64"
         }
     ],
     "version": 4
