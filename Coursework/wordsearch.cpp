@@ -29,8 +29,6 @@ std::vector<std::string> column_word(const std::vector<std::string>& grid, std::
     return column_words;
 }
 
-bool 
-
 void find_words(
     const std::vector<std::string>& grid, 
     const std::vector<std::string>& words,
@@ -42,21 +40,21 @@ void find_words(
     
 
     for(int i=0; i<grid.size(); i++){
-        solution_push_back("":
-        for(int j = 0l j<grid[i]size(); j++)){
+        solution.push_back("":
+        for(int j = 0; j<grid[i].size(); j++)){
             solution[i] += "#";
         }
 
     column_word(grid, column_words);
-    for(int i=0; i<words.size(); i++){
+    for(int i=0; i<words[i].size(); i++){
         bool found = false;
         int start_row = 0;
         int start_column = 0;
         for(int j=0; j<grid.size(); j++){
             if(contains(grid[j], words[i], start_column)){
                 found = true;
-                for(int k = 0; k< word.size(); k++){
-                    solution[j][start_column+k] = word[i][k];
+                for(int k = 0; k< words[i].size(); k++){
+                    solution[j][start_column+k] = words[i][k];
                 }
                 break;
             }
@@ -71,7 +69,7 @@ void find_words(
             }
         }
         if(!found){
-            not_found.push_back(word[i]);
+            not_found.push_back(words[i]);
         }
     }
 }
