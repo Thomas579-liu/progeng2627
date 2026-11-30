@@ -2,13 +2,14 @@
 #include <string>
 #include <vector>
 
+
 bool contains(std::string s, std::string to_find, int& start){
-    for(int i=0; i+to_find.size()<=s.size(); i++){
-        int index = 0;
-        while (index < to_find.size() && s[i + index] == to_find[index]){
-            index++;
+    for(int i=0; i<s.length()-to_find.length(); i++){
+        int count = 0;
+        while(s[i+count]==to_find[count] && count < to_find.length()){
+            count = count +1;
         }
-        if (index == to_find.size()){
+        if(count == to_find.length()){
             start = i;
             return true;
         }
@@ -16,13 +17,11 @@ bool contains(std::string s, std::string to_find, int& start){
     return false;
 }
 
-
 std::vector<std::string> column_word(const std::vector<std::string>& grid, std::vector<std::string>& column_words){
-    column_words.clear();
-    for(int i=0; i<grid[0].length(); i++){
+    for(int i=0; i<grid[i].length(); i++){
         std::string tmp="";
         for(int j=0; j<grid.size(); j++){
-            tmp = tmp+grid[j][i];
+            tmp = tmp + grid[j][i];
         }
         column_words.push_back(tmp);
     }
@@ -38,36 +37,36 @@ void find_words(
     std::vector<std::string> found;
     std::vector<std::string> column_words;
     
-
     for(int i=0; i<grid.size(); i++){
-        solution.push_back("":
-        for(int j = 0; j<grid[i].size(); j++)){
+        solution.push_back("");
+        for(int j=0; j<grid[i].length(), j++){
             solution[i] += "#";
         }
+    }
 
     column_word(grid, column_words);
-    for(int i=0; i<words[i].size(); i++){
+    for(int i=0; i<words[i].length(); i++){
         bool found = false;
-        int start_row = 0;
-        int start_column = 0;
-        for(int j=0; j<grid.size(); j++){
-            if(contains(grid[j], words[i], start_column)){
+        int start = 0;
+        for(int r=0; r<grid.size(); r++){
+            if(contains(grid[r], words[i], start)){
                 found = true;
-                for(int k = 0; k< words[i].size(); k++){
-                    solution[j][start_column+k] = words[i][k];
+                for(int l=0; l<words[i].length(); l++){
+                    solution[r][start+l] = words[i][l];
                 }
-                break;
+
             }
         }
-        for(int j=0; j<grid.size(); j++){
-            if(contains(column_words[j], words[i], start_row)){
+        for(int c=0; c<column_words.size(); c++){
+            if(contains(column_words[c], words[i], start)){
                 found = true;
-                for(int k = 0; k< word.size(); k++){
-                    solution[start_row+k][j] = word[i][k];
+                for(l=0; l<words[i].length(); l++){
+                    solution[l+start][c] = words[i][l];
                 }
-                break;
             }
         }
+
+        
         if(!found){
             not_found.push_back(words[i]);
         }

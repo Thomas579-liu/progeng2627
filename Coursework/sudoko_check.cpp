@@ -79,8 +79,8 @@ bool check_sequence(const std::vector<int>& v){
 void get_row(int r, const std::vector<int>& in, std::vector<int>& out){
     int rowlen = std::sqrt(in.size());
     for(int c=0; c<rowlen; c++){
-        int i = twod_to_oned(r, c, rowlen);
-        out.push_back(in[i]);
+        int index = twod_to_oned(r, c, rowlen);
+        out.push_back(in[index]);
     }
 }
 
@@ -109,22 +109,16 @@ void get_col(int c, const std::vector<int>& in, std::vector<int>& out){
 // note that this function must (meaningfully) use function twod_to_oned
 void get_subsq(int subs, const std::vector<int>& in, std::vector<int>& out){
     int rowlen = std::sqrt(in.size());
-    int sqlen = std::sqrt(rowlen);
-    int sq_per_row = rowlen/sqlen;
+    int sq_len = std::sqrt(rowlen);
+    int sqlen = rowlen/sq_len;
 
-    int sq_row = subs/sq_per_row;
-    int sq_column = subs%sq_per_row;
+    int start_row = (subs/sqlen)*sqlen;
+    int start_column = (subs%sqlen)*sqlen;
 
-    int start_row = sq_row*sq_per_row;
-    int start_column = sq_column*sq_per_row;
-
-    for(int r=0; r<sq_per_row; r++){
-        for(int c=0; c<sq_per_row; c++){
-            int row = r+start_row;
-            int column = c+start_column;
-            int i = twod_to_oned(row, column, rowlen);
-            out.push_back(in[i]);
-        }
+    for(int i=0; i<sqlen; i++){
+        for(int j=0; j<sqlen; j++){
+            out.push_back(twod_to_oned(i+start_row, j+start_column, rowlen))
+        } 
     }
 
 }
